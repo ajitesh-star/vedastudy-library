@@ -636,6 +636,70 @@
   .admin-fact b{color:var(--ink)}
   .admin-times{color:var(--muted);font-size:14px;line-height:1.55;margin:11px 2px 0}
   .admin-times b{color:var(--ink);font-weight:600}
+
+  /* ---------- original-app features ---------- */
+  .user-menu-wrap{position:relative}
+  .user-chip-btn{display:flex;align-items:center;gap:10px;background:none;border:none;color:inherit;padding:4px;border-radius:999px;min-height:48px}
+  .user-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,86vw);background:var(--card);border:1.5px solid var(--line2);border-radius:20px;box-shadow:var(--shadow-lg);padding:16px;z-index:80}
+  .user-menu .um-name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+  .user-menu .um-email{color:var(--muted);font-size:14px;overflow-wrap:anywhere;margin-bottom:12px}
+  .user-menu button,.user-menu a{display:flex;width:100%;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border-radius:12px;border:none;background:none;color:var(--ink);font-weight:600;text-decoration:none;text-align:left}
+  .user-menu button:hover,.user-menu a:hover{background:var(--card2)}
+  .tabs-strip{position:sticky;top:71px;z-index:35;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .tabs-in{display:flex;gap:8px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .doc-tab{flex:none;display:flex;align-items:center;gap:6px;max-width:240px;background:var(--card);border:1.5px solid var(--line2);border-radius:999px;padding:5px 6px 5px 14px;box-shadow:var(--shadow)}
+  .doc-tab.active{background:linear-gradient(135deg,var(--hero2),var(--hero1));color:var(--hero-ink);border-color:var(--gold2)}
+  .doc-tab a{color:inherit;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;padding:7px 0}
+  .doc-tab button{width:32px;height:32px;border-radius:50%;border:none;background:rgba(217,164,65,.22);color:inherit;font-size:15px;flex:none}
+  .row-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,320px);gap:13px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+  .row-scroll>*{scroll-snap-align:start}
+  @media(max-width:759px){.row-scroll{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}}
+  .toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0}
+  .tool-btn{min-height:48px;padding:10px 17px;border-radius:999px;background:var(--card);color:var(--maroon);font-weight:700;font-size:15px;border:1.5px solid var(--line2);box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+  .tool-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--hero2),var(--hero1));color:var(--hero-ink);border-color:var(--gold2)}
+  .tool-btn:active{transform:scale(.97)}
+  .crumbs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:18px;color:var(--muted);font-size:15px;font-weight:600}
+  .crumbs a{color:var(--maroon);text-decoration:none;padding:8px 4px}
+  .crumbs .sep{color:var(--gold)}
+  .item-wrap{position:relative;display:flex}
+  .item-wrap .item{flex:1;padding-right:64px}
+  .bookmark-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line2);background:var(--card);color:var(--gold);display:flex;align-items:center;justify-content:center;z-index:2}
+  .bookmark-btn[aria-pressed="true"]{background:var(--gold2);color:#3d0a18;border-color:var(--gold)}
+  .b-lang{color:var(--folder);background:var(--folder-bg)}
+  body.list-view .grid{grid-template-columns:1fr!important}
+  body.list-view .items.two-col{display:flex;flex-direction:column}
+  .overlay{position:fixed;inset:0;z-index:120;background:rgba(29,8,16,.62);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .overlay-card{width:100%;max-width:720px;max-height:88dvh;overflow:auto;background:linear-gradient(180deg,var(--card),var(--card2));border:1.5px solid var(--gold2);border-radius:26px;box-shadow:var(--shadow-lg);padding:22px}
+  .overlay-card h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;margin:0 44px 6px 0}
+  .overlay-close{float:right;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line2);background:var(--card);color:var(--maroon);font-size:18px}
+  .overlay input[type=search]{width:100%;min-height:58px;border-radius:999px;border:2px solid var(--gold2);padding:13px 20px;font:inherit;font-size:17px;background:#fffdf8;color:#331a0e;margin:12px 0 16px}
+  .help-list{line-height:1.65;color:var(--muted);padding-left:22px}
+  .help-list b{color:var(--ink)}
+  .toast-wrap{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,480px);pointer-events:none}
+  @media(min-width:760px){.toast-wrap{bottom:28px}}
+  .toast{background:linear-gradient(135deg,var(--hero2),var(--hero1));color:var(--hero-ink);border:1.5px solid var(--gold2);border-radius:999px;padding:13px 22px;font-weight:700;box-shadow:var(--shadow-lg);text-align:center}
+  .skeleton{border-radius:20px;min-height:112px;background:linear-gradient(100deg,var(--card2) 40%,var(--bg2) 50%,var(--card2) 60%);background-size:200% 100%;animation:sk 1.4s infinite;border:1.5px solid var(--line)}
+  @keyframes sk{to{background-position:-200% 0}}
+  .pdf-zoom-wrap{overflow:auto;border-radius:20px;-webkit-overflow-scrolling:touch}
+  .pdf-zoom-wrap iframe{transform-origin:top left}
+  .player-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+  .player-controls input[type=range]{flex:1;min-width:160px;accent-color:var(--saffron);height:44px}
+  .player-controls select{min-height:48px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:8px 14px}
+  .time-label{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;min-width:104px;text-align:center}
+  .notes-card{margin-top:22px;background:linear-gradient(180deg,var(--card),var(--card2));border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .notes-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;margin:0 0 6px}
+  .notes-card p{color:var(--muted);margin:0 0 12px;font-size:15px}
+  .notes-card textarea{width:100%;min-height:110px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;padding:14px;resize:vertical}
+  .progress-track{height:14px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin:12px 0}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--saffron),var(--gold2));border-radius:999px;transition:width .3s ease}
+  .lesson-done{color:var(--audio);font-weight:800}
+  .bottomnav-in{grid-template-columns:repeat(5,1fr)}
+  .bottomnav-in.has-admin{grid-template-columns:repeat(6,1fr)}
+  .bottomnav a,.bottomnav button{font-size:12px;padding:8px 2px}
+  @media(max-width:380px){.bottomnav a,.bottomnav button{font-size:11px}}
+  .settings-card{background:linear-gradient(180deg,var(--card),var(--card2));border:1.5px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:16px}
+  .settings-card h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -688,19 +752,32 @@
     <div class="wrap topbar-in">
       <span class="om" aria-hidden="true">ॐ</span>
       <nav class="topnav" aria-label="Main">
-        <a href="#/" data-nav="home">Home</a>
-        <a href="#/" data-nav="sections" id="top-sections">All Sections</a>
+        <a href="#/" data-nav="home">Explore</a>
+        <a href="#/library" data-nav="library">My Library</a>
+        <a href="#/courses" data-nav="courses">Courses</a>
+        <button type="button" class="chip" id="top-search" style="min-height:46px">Search</button>
+        <button type="button" class="chip" id="top-help" style="min-height:46px">Help</button>
         <a href="#/admin" data-nav="admin" id="top-admin" hidden>Admin</a>
       </nav>
       <div class="topbar-spacer"></div>
-      <div class="user-chip">
-        <img class="user-avatar" id="user-avatar" alt="" hidden>
-        <span class="user-initial" id="user-initial" aria-hidden="true" hidden>ॐ</span>
-        <span class="user-name" id="user-name" title=""></span>
-        <button class="btn-signout" id="btn-signout" type="button">Sign out</button>
+      <div class="user-menu-wrap">
+        <button class="user-chip-btn" id="user-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Your account menu">
+          <img class="user-avatar" id="user-avatar" alt="" hidden>
+          <span class="user-initial" id="user-initial" aria-hidden="true" hidden>ॐ</span>
+          <span class="user-name" id="user-name" title=""></span>
+          <span aria-hidden="true" style="color:var(--gold)">▾</span>
+        </button>
+        <div class="user-menu" id="user-menu" role="menu" hidden>
+          <div class="um-name" id="um-name"></div>
+          <div class="um-email" id="um-email"></div>
+          <a href="#/settings" role="menuitem">⚙&nbsp; Settings</a>
+          <button type="button" id="btn-refresh" role="menuitem">↻&nbsp; Refresh library</button>
+          <button type="button" id="btn-signout" role="menuitem">Sign out</button>
+        </div>
       </div>
     </div>
   </header>
+  <div class="tabs-strip" id="tabs-strip" hidden><div class="wrap"><div class="tabs-in" id="tabs-in" aria-label="Open documents"></div></div></div>
 
   <!-- HOME -->
   <main id="view-home">
@@ -726,10 +803,21 @@
     </section>
 
     <div class="wrap">
-      <div id="home-loading" class="loading">
+      <div id="home-loading" class="loading" aria-label="Loading your library">
         <div class="spinner" aria-hidden="true"></div>
         Loading your library…
+        <div class="grid" style="margin-top:22px;text-align:left"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
       </div>
+      <section id="continue-sec" hidden>
+        <h2 class="section-title">Continue</h2>
+        <p class="section-sub">Pick up where you left off.</p>
+        <div class="row-scroll" id="continue-row"></div>
+      </section>
+      <section id="new-sec" hidden>
+        <h2 class="section-title">New uploads</h2>
+        <p class="section-sub">The most recently added items in the library.</p>
+        <div class="row-scroll" id="new-row"></div>
+      </section>
       <div id="home-error" hidden>
         <div class="empty">
           <p id="home-error-text" style="margin:0 0 16px">Your library could not be loaded.</p>
@@ -740,6 +828,10 @@
       <div id="browse" hidden>
         <h2 class="section-title" id="browse-title">All sections</h2>
         <p class="section-sub" id="browse-sub">Tap a section to see its PDFs, audio and videos — in the same order as VedaStudy.</p>
+        <div class="toolbar" style="margin-bottom:0">
+          <button class="tool-btn" id="view-toggle" type="button" aria-pressed="false">☰ List view</button>
+          <span class="result-count" id="section-count" style="margin:0"></span>
+        </div>
         <div class="chips" role="group" aria-label="Filter by type" id="chips">
           <button class="chip" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" data-filter="pdf" aria-pressed="false">PDF &amp; Docs</button>
@@ -806,28 +898,85 @@
     </div>
   </main>
 
+  <!-- MY LIBRARY -->
+  <main id="view-library" hidden><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Explore</a><span class="sep">›</span><span>My Library</span></nav>
+    <h2 class="section-title">My Library</h2>
+    <p class="section-sub">Everything you have saved with the bookmark, kept for your signed-in account on this device.</p>
+    <div id="library-body"></div>
+    <footer><p><a href="#/">← Explore</a></p></footer>
+  </div></main>
+
+  <!-- COURSES -->
+  <main id="view-courses" hidden><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Explore</a><span class="sep">›</span><span>Courses</span></nav>
+    <div id="courses-body"></div>
+    <footer><p><a href="#/">← Explore</a></p></footer>
+  </div></main>
+
+  <!-- SETTINGS -->
+  <main id="view-settings" hidden><div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Explore</a><span class="sep">›</span><span>Settings</span></nav>
+    <h2 class="section-title">Settings</h2>
+    <div class="settings-card"><h3>Your profile</h3><p id="settings-profile" style="color:var(--muted);margin:0"></p></div>
+    <div class="settings-card"><h3>How lists look</h3>
+      <div class="toolbar"><button class="tool-btn" id="set-grid" type="button">▦ Grid view</button>
+      <button class="tool-btn" id="set-list" type="button">☰ List view</button></div></div>
+    <div class="settings-card"><h3>On this device</h3>
+      <div class="toolbar">
+        <button class="tool-btn" id="clear-recent" type="button">Clear recently viewed</button>
+        <button class="tool-btn" id="clear-notes" type="button">Clear my notes</button>
+        <button class="tool-btn" id="clear-saved" type="button">Clear saved items</button>
+      </div></div>
+    <div class="settings-card"><h3>Account</h3>
+      <div class="toolbar"><button class="tool-btn" id="settings-signout" type="button">Sign out</button></div></div>
+    <footer><p><a href="#/">← Explore</a></p></footer>
+  </div></main>
+
   <!-- BOTTOM NAV -->
   <nav class="bottomnav" aria-label="Main">
     <div class="bottomnav-in" id="bottomnav-in">
-      <a href="#/" data-nav="home">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
-        Home
-      </a>
-      <button type="button" id="nav-sections" data-nav="sections">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
-        Sections
-      </button>
-      <button type="button" id="nav-search">
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-        Search
-      </button>
-      <a href="#/admin" data-nav="admin" id="nav-admin" hidden>
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-        Admin
-      </a>
+      <a href="#/" data-nav="home"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
+      <a href="#/library" data-nav="library"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My Library</a>
+      <a href="#/courses" data-nav="courses"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h14v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14"/></svg>Courses</a>
+      <button type="button" id="nav-search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>Search</button>
+      <button type="button" id="nav-help"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Help</button>
+      <a href="#/admin" data-nav="admin" id="nav-admin" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>Admin</a>
     </div>
   </nav>
 </div>
+
+<!-- SEARCH OVERLAY -->
+<div class="overlay" id="search-overlay" hidden role="dialog" aria-modal="true" aria-label="Search the library">
+  <div class="overlay-card">
+    <button class="overlay-close" id="search-close" type="button" aria-label="Close search">✕</button>
+    <h2>Search</h2>
+    <p style="color:var(--muted);margin:0">Search every title, section and folder — results appear as you type.</p>
+    <input id="overlay-search" type="search" placeholder="Try Rudram, Sūktam, audio…" aria-label="Search shlokas" autocomplete="off">
+    <p class="result-count" id="overlay-count"></p>
+    <div id="overlay-results"><div class="empty">Start typing to search the whole library.</div></div>
+  </div>
+</div>
+
+<!-- HELP POPUP -->
+<div class="overlay" id="help-overlay" hidden role="dialog" aria-modal="true" aria-label="Help">
+  <div class="overlay-card">
+    <button class="overlay-close" id="help-close" type="button" aria-label="Close help">✕</button>
+    <h2>Help</h2>
+    <ul class="help-list">
+      <li><b>Explore</b> — browse all sections in VedaStudy order, filter by PDF, audio, video or presentations, and continue where you left off.</li>
+      <li><b>Search</b> — find any shloka across titles, sections and folders.</li>
+      <li><b>My Library</b> — tap the bookmark on any item to save it here for your account.</li>
+      <li><b>Courses</b> — follow Basics of Chanting lesson by lesson and mark lessons complete.</li>
+      <li><b>Read + listen</b> — some PDFs have their audio below them, so you can read and listen at the same time.</li>
+      <li><b>Tabs</b> — opened documents stay as tabs at the top so you can switch between them; tap ✕ to close one.</li>
+      <li><b>Notes</b> — write your own note under any open item; it is saved on this device for your account.</li>
+      <li><b>Players</b> — audio has loop and speed controls; PDFs can zoom and go fullscreen. Everything opens inside the app.</li>
+    </ul>
+    <div class="toolbar"><button class="tool-btn" id="help-done" type="button">Got it</button></div>
+  </div>
+</div>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.js" integrity="sha384-8ljL080xacUYrqBXUJRcP68fd1dVCh9qK/xi9QMzxUgOVNycXp0s6mBZAjBMp9W0" crossorigin="anonymous"></script>
 <script>
@@ -921,7 +1070,7 @@ function clearUser(){
   img.removeAttribute("src"); img.hidden = true;
   $("user-initial").textContent = "ॐ";
   $("user-initial").hidden = true;
-  $("hero-greeting").textContent = "Namaste";
+  $("hero-greeting").textContent = "Hello";
   currentEmail = "";
   $("top-admin").hidden = true;
   $("nav-admin").hidden = true;
@@ -954,7 +1103,10 @@ function updateUser(session){
   nameEl.textContent = displayName;
   nameEl.title = displayName;
   var firstName = name ? name.split(/\s+/)[0] : "";
-  $("hero-greeting").textContent = firstName ? "Namaste, " + firstName : "Namaste";
+  $("hero-greeting").textContent = firstName ? "Hello, " + firstName : "Hello";
+  $("um-name").textContent = displayName;
+  $("um-email").textContent = email;
+  var sp = $("settings-profile"); if(sp) sp.textContent = displayName + (email && email !== displayName ? " · " + email : "");
   var img = $("user-avatar"), initial = $("user-initial");
   initial.textContent = (displayName || "ॐ").trim().charAt(0).toUpperCase() || "ॐ";
   if(avatar){
@@ -1183,10 +1335,7 @@ function startGoogleSignIn(){
   }
   setGoogleBusy(true);
   $("login-error").hidden = true;
-  sb.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: window.location.href.split("#")[0] }
-  }).then(function(res){
+  sb.auth.signInWithOAuth({ provider: "google" }).then(function(res){
     if(res && res.error){
       showLogin(friendlyAuthError((res.error.code || "") + " " + (res.error.message || "")));
     }
@@ -1198,6 +1347,8 @@ function startGoogleSignIn(){
 }
 $("btn-google").addEventListener("click", startGoogleSignIn);
 $("btn-login-retry").addEventListener("click", startGoogleSignIn);
+function doSignOut(){ var b=$("btn-signout"); if(b) b.click(); }
+var _ss=$("settings-signout"); if(_ss) _ss.addEventListener("click", doSignOut);
 $("btn-signout").addEventListener("click", function(){
   var btn = this;
   if(btn.disabled) return;
@@ -1339,6 +1490,8 @@ function loadLibrary(){
     $("browse").hidden = false;
     renderStats();
     renderBrowse();
+    renderContinue();
+    loadNewUploads();
     route(); /* in case she landed directly on a section/item link */
   }).catch(function(){
     libraryStarted = false;
@@ -1405,22 +1558,31 @@ function renderStats(){
 
 /* ---------- rows & cards ---------- */
 function badge(k){ return '<span class="badge b-' + k.cls + '">' + esc(k.label) + "</span>"; }
+function langTag(it){
+  var hay = " " + norm(it.title + " " + (it.folder || "")) + " ";
+  var langs = [["sanskrit","Sanskrit"],["english","English"],["tamil","Tamil"],["telugu","Telugu"],["hindi","Hindi"],["kannada","Kannada"],["malayalam","Malayalam"],["iast","IAST"],["devanagari","Devanagari"]];
+  for(var i=0;i<langs.length;i++) if(hay.indexOf(langs[i][0]) !== -1) return langs[i][1];
+  return "";
+}
 function itemRow(it, context){
   var k = kindOf(it);
   var sub = context || "";
   /* PDFs with matching audio say so up front: read + listen together. */
   var companions = companionAudios(it);
-  var badges = badge(k) + (companions.length
+  var lang = langTag(it);
+  var badges = badge(k) + (lang ? '<span class="badge b-lang">' + esc(lang) + "</span>" : "") + (companions.length
     ? '<span class="badge b-audio">Read + listen' +
       (companions.length > 1 ? " · " + companions.length + " tracks" : "") + "</span>"
     : "");
-  return '<a class="item" href="#/item/' + encodeURIComponent(String(it.id)) + '" aria-label="' + esc(it.title) + " (" + esc(k.label) +
+  var saved = isBookmarked(it.id);
+  return '<div class="item-wrap"><a class="item" href="#/item/' + encodeURIComponent(String(it.id)) + '" aria-label="' + esc(it.title) + " (" + esc(k.label) +
       (companions.length ? ", with audio below to listen while reading" : "") + ')">'
     + '<span class="ic ic-' + k.cls + '">' + ICONS[k.cls] + "</span>"
     + '<span class="body"><span class="t">' + esc(it.title) + "</span>"
     + (sub ? '<span class="s">' + esc(sub) + "</span>" : "")
-    + '<span class="badges" style="margin-top:7px">' + badges + "</span></span>"
-    + CHEV + "</a>";
+    + '<span class="badges" style="margin-top:7px">' + badges + "</span></span></a>"
+    + '<button type="button" class="bookmark-btn" data-bookmark="' + esc(String(it.id)) + '" aria-pressed="' + saved + '" aria-label="' + (saved ? "Remove from My Library: " : "Save to My Library: ") + esc(it.title) + '" title="' + (saved ? "In your library" : "Save to My Library") + '">'
+    + '<svg width="20" height="20" viewBox="0 0 24 24" fill="' + (saved ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>';
 }
 function sectionCard(sec, i){
   var items = sectionItems(sec);
@@ -1457,6 +1619,7 @@ function renderBrowse(){
   var t = FILTER_TITLES[activeFilter];
   $("browse-title").textContent = t[0];
   $("browse-sub").textContent = t[1];
+  var sc = $("section-count"); if(sc) sc.textContent = SECTIONS.length + " sections";
   var body = $("browse-body");
   if(activeFilter === "all"){
     body.innerHTML = SECTIONS.length
@@ -1531,7 +1694,11 @@ function renderDetail(sec){
   var meta = items.length === 0
     ? "No texts yet in this section."
     : items.length + " item" + (items.length === 1 ? "" : "s") + " · tap any item to open it here in the app.";
-  var html = '<div class="detail-head">' + MANDALA
+  var folders = folderGroups(items).filter(function(g){ return g.folder; });
+  var html = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Explore</a><span class="sep">›</span><span>' + esc(sec.title) + "</span>"
+    + (folders.length ? '<span class="sep">›</span><span>' + folders.length + " folder" + (folders.length===1?"":"s") + "</span>" : "")
+    + "</nav>"
+    + '<div class="detail-head">' + MANDALA
     + '<h2 tabindex="-1" id="detail-heading">' + esc(sec.title) + "</h2>"
     + "<p>" + esc(meta) + "</p>"
     + '<div class="badges">' + badges + "</div></div>";
@@ -1606,74 +1773,64 @@ function folderFull(it){
    Empty when nothing matches — then nothing extra is shown. */
 function companionAudios(pdf){
   if(!pdf || (pdf.kind !== "pdf" && pdf.kind !== "presentation")) return [];
-  var items = ITEMS_BY_SECTION[String(pdf.section_id)] || [];
-  var audios = items.filter(function(it){
-    return it.kind === "audio" && it.storage_path && String(it.id) !== String(pdf.id);
-  });
-  if(!audios.length) return [];
-
-  var sec = sectionById(pdf.section_id);
-  var pdfTokens = titleTokens(pdf.title);
-  var pdfStr = pdfTokens.join(" ");
-  var pdfJoined = pdfTokens.join("");
-  /* Title tokens plus any expanded number range, for subset checks. */
-  var pdfSet = tokenSet(pdfTokens.concat(rangeNumbers(pdf.title)));
-  var secTokens = sec ? titleTokens(sec.title) : [];
-  var secSet = tokenSet(secTokens);
-  var pdfTop = folderTop(pdf), pdfFolder = folderFull(pdf);
-  var pdfFolderTokens = titleTokens(pdf.folder || "");
-  var pdfFolderSet = tokenSet(pdfFolderTokens);
-
-  /* The section's main/root PDF: at the root and named for the section
-     (e.g. the Mahānyāsaḥ PDF → all of its MP3s), or the only PDF in
-     the section. Its audios are the section's audios. */
-  var pdfsInSection = items.filter(function(it){
-    return it.kind === "pdf" || it.kind === "presentation";
-  });
-  var rootPdfs = pdfsInSection.filter(function(it){ return !it.folder; });
-  /* Named for the section itself — not merely one of its texts
-     (a "Puruṣa Sūktam" PDF in the Sūktam section is not the main PDF). */
-  var namedForSection = secTokens.length > 0 && pdfTokens.length > 0 &&
-    tokensSubset(pdfTokens, secSet);
-  var inMainPlace = !pdf.folder || GENERIC_FOLDERS[pdfTop] ||
-    tokensSubset(titleTokens(pdfTop), secSet);
-  var isMainPdf = (namedForSection && inMainPlace) ||
-                  (pdfsInSection.length === 1) ||
-                  (!pdf.folder && rootPdfs.length === 1 && namedForSection);
-  if(isMainPdf) return audios.slice();
-
-  return audios.filter(function(audio){
-    var aTokens = titleTokens(audio.title);
-    var aStr = aTokens.join(" ");
-    var aJoined = aTokens.join("");
-    var aSet = tokenSet(aTokens.concat(rangeNumbers(audio.title)));
-    var aTop = folderTop(audio), aFolder = folderFull(audio);
-    var aFolderTokens = titleTokens(audio.folder || "");
-
-    /* Same folder (full path, or same top folder) — e.g. the
-       Medhāsūktam / Bhū / Nāsadīya PDFs and the audios in their
-       folder. A purely generic top folder ("MP3s") does not count. */
-    if(pdfFolder && aFolder && pdfFolder === aFolder) return true;
-    if(pdfTop && aTop && pdfTop === aTop && !GENERIC_FOLDERS[pdfTop]) return true;
-
-    /* Title contains / is contained — e.g. Mantrapuṣpaṃ PDF →
-       "Mantrapuṣpaṃ Final", Nārāyaṇa Upaniṣat PDF → its "(Audio)",
-       Aruṇa Praśna Anu 1–6 PDF → the Anu 1–6 audios. The joined
-       check catches compounds: "Medhāsūktam" ⊃ "Medhā Sūktam". */
-    if(aStr && pdfStr && (pdfStr.indexOf(aStr) !== -1 || aStr.indexOf(pdfStr) !== -1)) return true;
-    if(aJoined.length >= 4 && pdfJoined.indexOf(aJoined) !== -1) return true;
-    if(pdfJoined.length >= 4 && aJoined.indexOf(pdfJoined) !== -1) return true;
-    if(tokensSubset(aTokens, pdfSet) || tokensSubset(pdfTokens, aSet)) return true;
-
-    /* The audio's folder is named for this PDF (or the PDF's folder
-       is named in the audio title), even if the PDF sits elsewhere. */
-    if(aFolderTokens.length && !GENERIC_FOLDERS[aFolderTokens.join(" ")] &&
-       (tokensSubset(aFolderTokens, pdfSet) ||
-        (aFolderTokens.join("").length >= 4 && pdfJoined.indexOf(aFolderTokens.join("")) !== -1))) return true;
-    if(pdfFolderTokens.length && tokensSubset(pdfFolderTokens, aSet)) return true;
-
-    return false;
-  });
+  var secItems = ITEMS_BY_SECTION[String(pdf.section_id)] || [];
+  var secAudios = secItems.filter(function(it){ return it.kind === "audio" && it.storage_path; });
+  var allAudios = [];
+  SECTIONS.forEach(function(sec){ (ITEMS_BY_SECTION[String(sec.id)] || []).forEach(function(it){
+    if(it.kind === "audio" && it.storage_path) allAudios.push(it); }); });
+  function joined(x){ return titleTokens(x.title + " " + (x.folder || "")).join(""); }
+  function titleJoined(x){ return titleTokens(x.title).join(""); }
+  var pt = titleJoined(pdf), pf = joined(pdf);
+  function pick(pred){
+    var inSec = secAudios.filter(pred);
+    return inSec.length ? inSec : allAudios.filter(pred);
+  }
+  function has(x, sub){ return titleJoined(x).indexOf(sub) !== -1; }
+  /* Exact pairings from the original VedaStudy app — nothing else
+     gets a companion bar (e.g. Puruṣa / Durga Sūktam: none). */
+  if(pt.indexOf("mantrapuspam") !== -1)
+    return pick(function(a){ return has(a, "mantrapuspam"); });
+  if(pt.indexOf("narayanaupanisat") !== -1 || pt.indexOf("narayanaupanishad") !== -1)
+    return pick(function(a){ return has(a, "narayanaupanis"); });
+  if(pt.indexOf("mahanyasa") !== -1)
+    return secAudios.slice(); /* all of its MP3s */
+  if(pt.indexOf("medhasuktam") !== -1 || pt.indexOf("medhasukta") !== -1)
+    return pick(function(a){ return has(a, "medhasuktam") || has(a, "medhasukta"); });
+  if(pt.indexOf("nasadiya") !== -1)
+    return pick(function(a){ return has(a, "nasadiya"); });
+  if(pt.indexOf("ganapatyatharvasirsam") !== -1 || pt.indexOf("ganapatyatharva") !== -1)
+    return pick(function(a){ return has(a, "ganapatisirsam") || has(a, "ganapatisirsa") || has(a, "ganapatyatharva"); });
+  if(pt.indexOf("multifaith") !== -1)
+    return pick(function(a){ return has(a, "kshama") || has(a, "ksama"); });
+  if(pt.indexOf("ksamaprathana") !== -1 || pt.indexOf("kshamaprarthana") !== -1 || pt.indexOf("ksamaprarthana") !== -1)
+    return pick(function(a){ return has(a, "kshama") || has(a, "ksama"); });
+  if(pf.indexOf("samputita") !== -1)
+    return pick(function(a){ return joined(a).indexOf("samputita") !== -1; });
+  if(pt.indexOf("sivopasana") !== -1)
+    return pick(function(a){ return has(a, "sivopasana"); });
+  if(pt.indexOf("bhusuktam") !== -1 || pt.indexOf("bhusukta") !== -1 || /(^|[^a-z])bhu([^a-z]|$)/.test(norm(pdf.title)))
+    return pick(function(a){ return has(a, "bhusuktam") || has(a, "bhusukta"); });
+  /* Aruṇa group: each Anuvāka PDF gets its own Anuvāka audio(s). */
+  if(pf.indexOf("aruna") !== -1 || pt.indexOf("anuvaka") !== -1 || /(^|[^a-z])anu([^a-z]|$)/.test(norm(pdf.title))){
+    var nums = rangeNumbers(pdf.title);
+    if(!nums.length){
+      var m = norm(pdf.title).match(/(?:anuvaka|anu)\D*(\d+)/);
+      if(m) nums = [m[1]];
+    }
+    if(nums.length){
+      var matched = pick(function(a){
+        var at = norm(a.title);
+        if(at.indexOf("anu") === -1 && joined(a).indexOf("aruna") === -1) return false;
+        var aNums = rangeNumbers(a.title);
+        if(!aNums.length){ var am = at.match(/(?:anuvaka|anu)\D*(\d+)/); if(am) aNums = [am[1]]; }
+        return aNums.some(function(n){ return nums.indexOf(n) !== -1; });
+      });
+      if(matched.length) return matched;
+    }
+    /* Aruṇa PDF with no numbered audio in the original: no bar. */
+    return [];
+  }
+  return [];
 }
 
 /* ---------- listen-while-reading bar (below its PDF) ---------- */
@@ -1783,6 +1940,7 @@ function wireListenBar(tracks){
 /* ---------- item viewer (always inside the app) ---------- */
 var viewerToken = 0;
 function renderItem(it){
+  recordOpened(it);
   var sec = sectionById(it.section_id);
   currentItemSectionId = sec ? String(sec.id) : null;
   $("item-back-label").textContent = sec ? sec.title : "Back";
@@ -1790,7 +1948,11 @@ function renderItem(it){
   var ctx = (sec ? sec.title : "") + (it.folder ? " · " + it.folder : "");
   /* Audio given below this PDF, to read and listen at the same time. */
   var companions = companionAudios(it);
-  var head = '<div class="detail-head">' + MANDALA
+  var head = '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Explore</a>'
+    + (sec ? '<span class="sep">›</span><a href="#/section/' + encodeURIComponent(String(sec.id)) + '">' + esc(sec.title) + "</a>" : "")
+    + (it.folder ? '<span class="sep">›</span><span>' + esc(it.folder) + "</span>" : "")
+    + "</nav>"
+    + '<div class="detail-head">' + MANDALA
     + '<h2 tabindex="-1" id="item-heading">' + esc(it.title) + "</h2>"
     + (ctx ? "<p>" + esc(ctx) + "</p>" : "")
     + '<div class="badges">' + badge(k)
@@ -1840,24 +2002,38 @@ function renderItem(it){
          matching audio sits directly below the PDF in a sticky
          "Listen while reading" bar, so the text stays readable
          above it while it plays. No audio match: nothing extra. */
-      body = '<div class="viewer' + (tracks.length ? " has-listen" : "") + '">'
-        + '<iframe src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe>'
+      body = viewerToolbarHtml(it, true)
+        + '<div class="viewer' + (tracks.length ? " has-listen" : "") + '" id="pdf-viewer">'
+        + '<div class="pdf-zoom-wrap" id="pdf-zoom-wrap"><iframe id="pdf-frame" src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe></div>'
         + (tracks.length ? listenBarHtml(tracks) : "")
         + "</div>";
     } else if(it.kind === "audio"){
-      body = '<div class="viewer"><div class="player-card">'
+      body = viewerToolbarHtml(it, false)
+        + '<div class="viewer"><div class="player-card">'
         + '<div class="big-ic ic-audio">' + ICONS.audio.replace('width="22" height="22"', 'width="40" height="40"') + "</div>"
         + '<audio id="audio-player" controls controlsList="nodownload" playsinline preload="metadata" src="' + esc(url) + '"></audio>'
-        + "</div></div>";
+        + '<div class="player-controls">'
+        + '<button type="button" class="tool-btn" id="audio-playpause">▶ Play</button>'
+        + '<span class="time-label" id="audio-time">0:00 / 0:00</span>'
+        + '<input type="range" id="audio-seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">'
+        + '<button type="button" class="tool-btn" id="audio-loop" aria-pressed="false">↻ Loop</button>'
+        + '<label style="font-weight:700;color:var(--muted)">Speed <select id="audio-speed" aria-label="Playback speed">'
+        + '<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>'
+        + "</div></div></div>";
     } else if(it.kind === "video"){
-      body = '<div class="viewer"><video id="video-player" controls controlsList="nodownload" playsinline webkit-playsinline preload="metadata" src="' + esc(url) + '"></video>'
+      body = viewerToolbarHtml(it, false)
+        + '<div class="viewer"><video id="video-player" controls controlsList="nodownload" playsinline webkit-playsinline preload="metadata" src="' + esc(url) + '"></video>'
+        + '<div class="player-controls"><label style="font-weight:700;color:var(--muted)">Speed <select id="video-speed" aria-label="Playback speed">'
+        + '<option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>'
         + "</div>";
     } else {
       /* Any other file type also opens inside the app viewer. */
-      body = '<div class="viewer"><iframe src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe>'
+      body = viewerToolbarHtml(it, true)
+        + '<div class="viewer" id="pdf-viewer"><div class="pdf-zoom-wrap" id="pdf-zoom-wrap"><iframe id="pdf-frame" src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe></div>'
         + "</div>";
     }
-    $("item-body").innerHTML = head + body;
+    $("item-body").innerHTML = head + body + notesHtml(it) + courseCompleteHtml(it);
+    wireViewer(it);
     if(tracks.length) wireListenBar(tracks); /* ready below the PDF; she presses play */
     var player = $("audio-player") || $("video-player");
     if(player){
@@ -1878,7 +2054,8 @@ $("item-back").addEventListener("click", function(){
 });
 
 /* ---------- routing ---------- */
-var views = { home: $("view-home"), detail: $("view-detail"), item: $("view-item"), admin: $("view-admin") };
+var views = { home: $("view-home"), detail: $("view-detail"), item: $("view-item"), admin: $("view-admin"),
+  library: $("view-library"), courses: $("view-courses"), settings: $("view-settings") };
 function setNav(name){
   Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function(a){
     a.classList.toggle("active", a.getAttribute("data-nav") === name);
@@ -1899,7 +2076,8 @@ if("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function route(){
   var hash = location.hash || "#/";
-  views.home.hidden = true; views.detail.hidden = true; views.item.hidden = true; views.admin.hidden = true;
+  Object.keys(views).forEach(function(k){ views[k].hidden = true; });
+  renderTabs(hash);
   viewerToken++; /* stop any in-flight viewer render */
   /* Leaving a viewer stops its audio/video — nothing plays in hiding. */
   Array.prototype.forEach.call(document.querySelectorAll("audio, video"), function(m){
@@ -1915,6 +2093,9 @@ function route(){
     return;
   }
 
+  if(hash === "#/library" && dataLoaded){ renderLibrary(); views.library.hidden = false; setNav("library"); scrollTopInstant(); return; }
+  if(hash === "#/courses" && dataLoaded){ renderCourses(); views.courses.hidden = false; setNav("courses"); scrollTopInstant(); return; }
+  if(hash === "#/settings"){ views.settings.hidden = false; setNav(""); syncViewButtons(); scrollTopInstant(); return; }
   var mSec = hash.match(/^#\/section\/(.+)$/);
   var mItem = hash.match(/^#\/item\/(.+)$/);
 
@@ -1951,20 +2132,395 @@ function goHomeThen(fn){
     setTimeout(fn, 60);
   } else { fn(); }
 }
-$("nav-search").addEventListener("click", function(){
-  goHomeThen(function(){
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(function(){ searchInput.focus(); }, 250);
-  });
-});
+$("nav-search").addEventListener("click", openSearch);
+var _ts = $("top-search"); if(_ts) _ts.addEventListener("click", openSearch);
+$("nav-help").addEventListener("click", openHelp);
+var _th = $("top-help"); if(_th) _th.addEventListener("click", openHelp);
 function goSections(){
   goHomeThen(function(){
     var el = $("browse-title");
     if(el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
-$("nav-sections").addEventListener("click", goSections);
-$("top-sections").addEventListener("click", function(e){ e.preventDefault(); goSections(); });
+var _ns=$("nav-sections"); if(_ns) _ns.addEventListener("click", goSections);
+var _tsec=$("top-sections"); if(_tsec) _tsec.addEventListener("click", function(e){ e.preventDefault(); goSections(); });
+
+
+/* ============================================================
+   ORIGINAL-APP FEATURES
+   Explore · My Library · Courses · Search · Help · tabs ·
+   bookmarks · notes · player controls (all on this device,
+   keyed by the signed-in person's email)
+   ============================================================ */
+function lsGet(key, fallback){
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function lsSet(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+function lsDel(key){ try { localStorage.removeItem(key); } catch(e){} }
+function userKey(name){ return "vs_" + name + "_" + (currentEmail || "guest"); }
+
+function toast(msg){
+  var wrap = $("toast-wrap"); if(!wrap) return;
+  var t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3200);
+}
+
+/* ---------- bookmarks / My Library ---------- */
+function bookmarks(){ return lsGet(userKey("bookmarks"), []); }
+function isBookmarked(id){ return bookmarks().indexOf(String(id)) !== -1; }
+function toggleBookmark(id){
+  var list = bookmarks(), sid = String(id), i = list.indexOf(sid);
+  if(i === -1){ list.unshift(sid); toast("Saved to My Library"); }
+  else { list.splice(i, 1); toast("Removed from My Library"); }
+  lsSet(userKey("bookmarks"), list);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bookmark="' + sid + '"]'), function(b){
+    var on = i === -1;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.title = on ? "In your library" : "Save to My Library";
+    var svg = b.querySelector("svg"); if(svg) svg.setAttribute("fill", on ? "currentColor" : "none");
+    if(b.classList.contains("tool-btn")) b.innerHTML = on ? "🔖 In your library" : "🔖 Save to My Library";
+  });
+  return i === -1;
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-bookmark]");
+  if(b){ e.preventDefault(); toggleBookmark(b.getAttribute("data-bookmark")); }
+});
+function renderLibrary(){
+  var ids = bookmarks().filter(function(id){ return ITEM_BY_ID[id]; });
+  $("library-body").innerHTML = ids.length
+    ? '<p class="result-count">' + ids.length + " saved item" + (ids.length === 1 ? "" : "s") + '</p><div class="items two-col">'
+      + ids.map(function(id){
+          var it = ITEM_BY_ID[id], sec = sectionById(it.section_id);
+          return itemRow(it, (sec ? sec.title : "") + (it.folder ? " · " + it.folder : ""));
+        }).join("") + "</div>"
+    : '<div class="empty"><p style="margin:0 0 8px"><b>Nothing here yet</b></p>'
+      + "Tap the bookmark on any PDF, audio or video and it will be saved here in My Library.</div>";
+}
+
+/* ---------- recently viewed / Continue + open tabs ---------- */
+function recentList(){ return lsGet(userKey("recent"), []); }
+function openTabs(){ return lsGet(userKey("tabs"), []); }
+function recordOpened(it){
+  var id = String(it.id);
+  var rec = recentList().filter(function(r){ return r.id !== id; });
+  rec.unshift({ id: id, at: Date.now() });
+  lsSet(userKey("recent"), rec.slice(0, 24));
+  var tabs = openTabs();
+  if(tabs.indexOf(id) === -1){ tabs.push(id); lsSet(userKey("tabs"), tabs.slice(-8)); }
+  renderTabs("#/item/" + encodeURIComponent(id));
+  renderContinue();
+}
+function renderTabs(activeHash){
+  var strip = $("tabs-strip"), inner = $("tabs-in");
+  if(!strip || !inner || !dataLoaded){ if(strip) strip.hidden = true; return; }
+  var tabs = openTabs().filter(function(id){ return ITEM_BY_ID[id]; });
+  strip.hidden = !tabs.length;
+  inner.innerHTML = tabs.map(function(id){
+    var it = ITEM_BY_ID[id];
+    var active = activeHash === "#/item/" + encodeURIComponent(id);
+    return '<span class="doc-tab' + (active ? " active" : "") + '">'
+      + '<a href="#/item/' + encodeURIComponent(id) + '" title="' + esc(it.title) + '">' + esc(it.title) + "</a>"
+      + '<button type="button" data-close-tab="' + esc(id) + '" aria-label="Close tab: ' + esc(it.title) + '">✕</button></span>';
+  }).join("");
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest("[data-close-tab]");
+  if(!b) return;
+  var id = b.getAttribute("data-close-tab");
+  lsSet(userKey("tabs"), openTabs().filter(function(t){ return t !== id; }));
+  if(location.hash === "#/item/" + encodeURIComponent(id)) location.hash = "#/";
+  else renderTabs(location.hash);
+});
+function renderContinue(){
+  var sec = $("continue-sec"), row = $("continue-row");
+  if(!sec || !row || !dataLoaded) return;
+  var rec = recentList().filter(function(r){ return ITEM_BY_ID[r.id]; }).slice(0, 10);
+  sec.hidden = !rec.length;
+  row.innerHTML = rec.map(function(r){
+    var it = ITEM_BY_ID[r.id], s = sectionById(it.section_id);
+    return itemRow(it, (s ? s.title : "") + " · " + new Date(r.at).toLocaleDateString("en-IN", {day:"numeric", month:"short"}));
+  }).join("");
+}
+function loadNewUploads(){
+  if(!sb) return;
+  sb.from("items").select("id,created_at").order("created_at", { ascending: false }).range(0, 9)
+    .then(function(res){
+      if(res.error || !res.data || !res.data.length) return;
+      var rows = res.data.map(function(r){ return ITEM_BY_ID[String(r.id)]; }).filter(Boolean);
+      if(!rows.length) return;
+      $("new-sec").hidden = false;
+      $("new-row").innerHTML = rows.map(function(it){
+        var s = sectionById(it.section_id);
+        return itemRow(it, s ? s.title : "");
+      }).join("");
+    }).catch(function(){});
+}
+
+/* ---------- grid / list preference ---------- */
+function viewPref(){ return lsGet("vs_view", "grid"); }
+function applyView(v){
+  lsSet("vs_view", v);
+  document.body.classList.toggle("list-view", v === "list");
+  syncViewButtons();
+}
+function syncViewButtons(){
+  var list = viewPref() === "list";
+  var t = $("view-toggle");
+  if(t){ t.setAttribute("aria-pressed", list ? "true" : "false"); t.textContent = list ? "▦ Grid view" : "☰ List view"; }
+  var g = $("set-grid"), l = $("set-list");
+  if(g) g.setAttribute("aria-pressed", list ? "false" : "true");
+  if(l) l.setAttribute("aria-pressed", list ? "true" : "false");
+}
+$("view-toggle").addEventListener("click", function(){ applyView(viewPref() === "list" ? "grid" : "list"); });
+$("set-grid").addEventListener("click", function(){ applyView("grid"); toast("Grid view"); });
+$("set-list").addEventListener("click", function(){ applyView("list"); toast("List view"); });
+applyView(viewPref());
+
+/* ---------- avatar menu / refresh ---------- */
+var userMenu = $("user-menu"), userMenuBtn = $("user-menu-btn");
+function closeUserMenu(){ userMenu.hidden = true; userMenuBtn.setAttribute("aria-expanded", "false"); }
+userMenuBtn.addEventListener("click", function(e){
+  e.stopPropagation();
+  var open = userMenu.hidden;
+  userMenu.hidden = !open;
+  userMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", function(e){
+  if(!userMenu.hidden && !e.target.closest(".user-menu-wrap")) closeUserMenu();
+  if(e.target.closest(".user-menu a")) closeUserMenu();
+});
+$("btn-refresh").addEventListener("click", function(){
+  closeUserMenu();
+  dataLoaded = false; libraryStarted = true;
+  location.hash = "#/";
+  loadLibrary();
+  toast("Refreshing your library…");
+});
+
+/* ---------- search overlay (live, fuzzy) ---------- */
+function fuzzy(hay, q){
+  hay = norm(hay); q = norm(q).trim();
+  if(!q) return true;
+  if(q.split(/\s+/).every(function(t){ return hay.indexOf(t) !== -1; })) return true;
+  var i = 0, compact = q.replace(/\s+/g, "");
+  for(var j = 0; j < hay.length && i < compact.length; j++) if(hay[j] === compact[i]) i++;
+  return i === compact.length;
+}
+function openSearch(){
+  $("search-overlay").hidden = false;
+  setTimeout(function(){ $("overlay-search").focus(); }, 60);
+  renderOverlaySearch();
+}
+function closeSearch(){ $("search-overlay").hidden = true; }
+function openHelp(){ $("help-overlay").hidden = false; }
+function closeHelp(){ $("help-overlay").hidden = true; }
+$("search-close").addEventListener("click", closeSearch);
+$("help-close").addEventListener("click", closeHelp);
+$("help-done").addEventListener("click", closeHelp);
+$("search-overlay").addEventListener("click", function(e){ if(e.target === this) closeSearch(); });
+$("help-overlay").addEventListener("click", function(e){ if(e.target === this) closeHelp(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){ closeSearch(); closeHelp(); closeUserMenu(); }
+});
+$("overlay-results").addEventListener("click", function(e){
+  if(e.target.closest("a.item")) closeSearch();
+});
+function renderOverlaySearch(){
+  var q = $("overlay-search").value.trim();
+  var box = $("overlay-results"), count = $("overlay-count");
+  if(!dataLoaded){ box.innerHTML = '<div class="empty">Your library is still loading…</div>'; count.textContent = ""; return; }
+  if(!q){ box.innerHTML = '<div class="empty">Start typing to search the whole library.</div>'; count.textContent = ""; return; }
+  var hits = allItemsInOrder().filter(function(x){
+    return fuzzy(x.it.title + " " + x.sec.title + " " + (x.it.folder || "") + " " + kindOf(x.it).label, q);
+  }).slice(0, 60);
+  var secHits = SECTIONS.filter(function(sec){ return fuzzy(sec.title, q); });
+  count.textContent = (hits.length + secHits.length) + " match" + (hits.length + secHits.length === 1 ? "" : "es") + ' for "' + q + '"';
+  var html = "";
+  if(secHits.length) html += '<p class="group-label">Sections</p><div class="grid">'
+    + secHits.map(function(sec){ return sectionCard(sec, SECTIONS.indexOf(sec)); }).join("") + "</div>";
+  if(hits.length) html += '<p class="group-label">Items</p><div class="items">'
+    + hits.map(function(x){ return itemRow(x.it, x.sec.title + (x.it.folder ? " · " + x.it.folder : "")); }).join("") + "</div>";
+  box.innerHTML = html || '<div class="empty"><b>Nothing here yet</b> for "' + esc(q) + '". Try a shorter word.</div>';
+}
+$("overlay-search").addEventListener("input", renderOverlaySearch);
+
+/* ---------- Courses: Basics of Chanting ---------- */
+function courseLessons(){
+  var lessons = [];
+  SECTIONS.forEach(function(sec){
+    sectionItems(sec).forEach(function(it){
+      var hay = norm(sec.title + " " + (it.folder || "") + " " + it.title);
+      if(hay.indexOf("learning module") !== -1 || hay.indexOf("basics of chanting") !== -1)
+        lessons.push(it);
+    });
+  });
+  if(!lessons.length){
+    SECTIONS.forEach(function(sec){
+      if(norm(sec.title).indexOf("learning") !== -1)
+        sectionItems(sec).forEach(function(it){ lessons.push(it); });
+    });
+  }
+  return lessons;
+}
+function completedLessons(){ return lsGet(userKey("course_done"), []); }
+function renderCourses(){
+  var lessons = courseLessons(), done = completedLessons();
+  var doneCount = lessons.filter(function(it){ return done.indexOf(String(it.id)) !== -1; }).length;
+  var pct = lessons.length ? Math.round(doneCount * 100 / lessons.length) : 0;
+  var html = '<div class="detail-head">' + MANDALA + "<h2>Basics of Chanting</h2>"
+    + "<p>Learn step by step with the Learning Modules, in order. Open a lesson, then mark it complete.</p>"
+    + '<div class="badges"><span class="badge">' + lessons.length + " lessons</span>"
+    + '<span class="badge">' + doneCount + " completed · " + pct + "%</span></div></div>"
+    + '<div class="progress-track" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Course progress">'
+    + '<div class="progress-fill" style="width:' + pct + '%"></div></div>';
+  if(!lessons.length){
+    html += '<div class="empty"><b>Nothing here yet</b> — course lessons will appear here.</div>';
+  } else {
+    html += '<div class="items">' + lessons.map(function(it, i){
+      var isDone = done.indexOf(String(it.id)) !== -1;
+      var sec = sectionById(it.section_id);
+      return '<div><p class="group-label">Lesson ' + (i + 1) + (isDone ? ' · <span class="lesson-done">Completed ✓</span>' : "") + "</p>"
+        + itemRow(it, sec ? sec.title : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  $("courses-body").innerHTML = html;
+}
+function courseCompleteHtml(it){
+  var lessons = courseLessons();
+  if(!lessons.some(function(l){ return String(l.id) === String(it.id); })) return "";
+  var done = completedLessons().indexOf(String(it.id)) !== -1;
+  return '<div class="toolbar"><button type="button" class="tool-btn" id="course-complete" aria-pressed="' + done + '">'
+    + (done ? "✓ Lesson completed — tap to undo" : "Mark lesson complete") + "</button>"
+    + '<a class="tool-btn" href="#/courses">Back to Basics of Chanting</a></div>';
+}
+
+/* ---------- notes ---------- */
+function notesMap(){ return lsGet(userKey("notes"), {}); }
+function notesHtml(it){
+  var note = notesMap()[String(it.id)] || "";
+  return '<section class="notes-card" aria-label="Your notes">'
+    + "<h3>Your notes</h3><p>Write your own note for this item. It is saved on this device for your account.</p>"
+    + '<textarea id="note-text" placeholder="Write a note…" aria-label="Your note for ' + esc(it.title) + '">' + esc(note) + "</textarea>"
+    + '<div class="toolbar"><button type="button" class="tool-btn" id="note-save">Save note</button>'
+    + (note ? '<button type="button" class="tool-btn" id="note-delete">Delete note</button>' : "")
+    + "</div></section>";
+}
+
+/* ---------- viewer toolbar / share / zoom / players ---------- */
+function viewerToolbarHtml(it, isDoc){
+  var saved = isBookmarked(it.id);
+  var rec = recentList().filter(function(r){ return r.id === String(it.id); })[0];
+  var resume = rec && (Date.now() - rec.at > 60000)
+    ? '<span class="result-count" style="margin:0">Last opened ' + new Date(rec.at).toLocaleString("en-IN", {day:"numeric", month:"short", hour:"numeric", minute:"2-digit"}) + "</span>" : "";
+  return '<div class="toolbar" role="toolbar" aria-label="Item tools">'
+    + '<button type="button" class="tool-btn" data-bookmark="' + esc(String(it.id)) + '" aria-pressed="' + saved + '">'
+    + (saved ? "🔖 In your library" : "🔖 Save to My Library") + "</button>"
+    + '<button type="button" class="tool-btn" id="btn-share">Share</button>'
+    + (isDoc ? '<button type="button" class="tool-btn" id="zoom-out" aria-label="Zoom out">−</button>'
+      + '<span class="time-label" id="zoom-label" style="min-width:58px">100%</span>'
+      + '<button type="button" class="tool-btn" id="zoom-in" aria-label="Zoom in">+</button>'
+      + '<button type="button" class="tool-btn" id="zoom-reset">Reset zoom</button>'
+      + '<button type="button" class="tool-btn" id="btn-fullscreen">⛶ Fullscreen</button>' : "")
+    + resume + "</div>";
+}
+function fmtTime(sec){
+  if(!isFinite(sec) || sec < 0) sec = 0;
+  var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+function wireViewer(it){
+  var share = $("btn-share");
+  if(share) share.addEventListener("click", function(){
+    var data = { title: it.title + " — VedaStudy Library", text: it.title + " — from the VedaStudy Library" };
+    if(navigator.share){ navigator.share(data).catch(function(){}); }
+    else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(data.text).then(function(){ toast("Copied — ready to share"); },
+        function(){ toast(data.text); });
+    } else toast(data.text);
+  });
+  /* PDF zoom + fullscreen */
+  var frame = $("pdf-frame"), zoom = 1;
+  function applyZoom(){
+    if(!frame) return;
+    frame.style.width = (zoom * 100) + "%";
+    frame.style.height = "min(" + Math.round(78 * zoom) + "dvh," + Math.round(900 * zoom) + "px)";
+    var l = $("zoom-label"); if(l) l.textContent = Math.round(zoom * 100) + "%";
+  }
+  var zi = $("zoom-in"), zo = $("zoom-out"), zr = $("zoom-reset"), fs = $("btn-fullscreen");
+  if(zi) zi.addEventListener("click", function(){ zoom = Math.min(2.5, zoom + 0.25); applyZoom(); });
+  if(zo) zo.addEventListener("click", function(){ zoom = Math.max(0.5, zoom - 0.25); applyZoom(); });
+  if(zr) zr.addEventListener("click", function(){ zoom = 1; applyZoom(); });
+  if(fs) fs.addEventListener("click", function(){
+    var el = $("pdf-viewer") || frame;
+    if(el && el.requestFullscreen) el.requestFullscreen().catch(function(){ toast("Fullscreen is not available here"); });
+    else toast("Fullscreen is not available here");
+  });
+  /* audio custom controls */
+  var audio = $("audio-player");
+  if(audio){
+    var pp = $("audio-playpause"), seek = $("audio-seek"), time = $("audio-time"),
+        loop = $("audio-loop"), speed = $("audio-speed");
+    function sync(){
+      if(pp) pp.textContent = audio.paused ? "▶ Play" : "⏸ Pause";
+      if(time) time.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      if(seek && audio.duration && document.activeElement !== seek)
+        seek.value = String(audio.currentTime * 100 / audio.duration);
+    }
+    if(pp) pp.addEventListener("click", function(){ audio.paused ? audio.play() : audio.pause(); });
+    if(seek) seek.addEventListener("input", function(){
+      if(audio.duration) audio.currentTime = parseFloat(seek.value) * audio.duration / 100;
+    });
+    if(loop) loop.addEventListener("click", function(){
+      audio.loop = !audio.loop;
+      loop.setAttribute("aria-pressed", audio.loop ? "true" : "false");
+      toast(audio.loop ? "Loop on" : "Loop off");
+    });
+    if(speed) speed.addEventListener("change", function(){ audio.playbackRate = parseFloat(speed.value); });
+    ["play","pause","timeupdate","loadedmetadata","durationchange","ended"].forEach(function(ev){
+      audio.addEventListener(ev, sync);
+    });
+    sync();
+  }
+  var video = $("video-player"), vs = $("video-speed");
+  if(video && vs) vs.addEventListener("change", function(){ video.playbackRate = parseFloat(vs.value); });
+  /* notes */
+  var save = $("note-save"), del = $("note-delete"), ta = $("note-text");
+  if(save && ta) save.addEventListener("click", function(){
+    var map = notesMap();
+    if(ta.value.trim()) map[String(it.id)] = ta.value;
+    else delete map[String(it.id)];
+    lsSet(userKey("notes"), map);
+    toast("Note saved");
+    renderItem(it);
+  });
+  if(del) del.addEventListener("click", function(){
+    var map = notesMap(); delete map[String(it.id)];
+    lsSet(userKey("notes"), map);
+    toast("Note deleted");
+    renderItem(it);
+  });
+  /* course completion */
+  var cc = $("course-complete");
+  if(cc) cc.addEventListener("click", function(){
+    var done = completedLessons(), id = String(it.id), i = done.indexOf(id);
+    if(i === -1){ done.push(id); toast("Lesson completed ✓"); } else done.splice(i, 1);
+    lsSet(userKey("course_done"), done);
+    renderItem(it);
+  });
+}
+
+/* ---------- settings actions ---------- */
+$("clear-recent").addEventListener("click", function(){
+  lsDel(userKey("recent")); lsDel(userKey("tabs"));
+  renderContinue(); renderTabs(location.hash); toast("Recently viewed cleared");
+});
+$("clear-notes").addEventListener("click", function(){ lsDel(userKey("notes")); toast("Your notes cleared"); });
+$("clear-saved").addEventListener("click", function(){ lsDel(userKey("bookmarks")); toast("Saved items cleared"); });
+
 
 /* Show Google sign-in when there is no session; otherwise open the library. */
 initAuth();
