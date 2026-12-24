@@ -1082,7 +1082,7 @@ var FILTER_TITLES = {
   pdf:["PDFs & documents","Every document and PDF, in library order. Tap to read here in the app."],
   audio:["Audio","Every audio track, in library order. Tap to listen here in the app."],
   video:["Videos","Every video, in library order. Tap to watch here in the app."],
-  presentation:["Presentations","Every presentation, in library order."]
+  presentation:["Presentations","Every presentation, in library order. Tap to view here in the app."]
 };
 function renderBrowse(){
   if(!dataLoaded) return;
@@ -1213,27 +1213,27 @@ function renderItem(it){
     }
     var url = res.data.signedUrl;
     var fileName = String(it.storage_path).split("/").pop() || it.title;
-    var downloadBtn = '<a class="btn-line" href="' + esc(url) + '" download="' + esc(fileName) + '" target="_blank" rel="noopener">Download</a>';
+    /* Secondary only: force a download (never a new tab / leaving the app). */
+    var downloadUrl = url + (url.indexOf("?") === -1 ? "?" : "&") + "download=" + encodeURIComponent(fileName);
+    var downloadBtn = '<a class="btn-line" href="' + esc(downloadUrl) + '" download="' + esc(fileName) + '">Download</a>';
     var body = "";
-    if(it.kind === "pdf"){
+    if(it.kind === "pdf" || it.kind === "presentation"){
+      /* Presentations are stored as PDF versions, so they open in the
+         same in-app viewer as PDFs — directly inside the app. */
       body = '<div class="viewer"><iframe src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe>'
-        + '<div class="btn-row"><a class="btn-open" href="' + esc(url) + '" target="_blank" rel="noopener">Open full screen</a>'
-        + downloadBtn + "</div>"
-        + '<p class="detail-note" style="text-align:center">If the PDF does not appear above, tap “Open full screen”.</p></div>';
+        + '<div class="btn-row">' + downloadBtn + "</div></div>";
     } else if(it.kind === "audio"){
       body = '<div class="viewer"><div class="player-card">'
         + '<div class="big-ic ic-audio">' + ICONS.audio.replace('width="22" height="22"', 'width="40" height="40"') + "</div>"
-        + '<audio id="audio-player" controls preload="metadata" src="' + esc(url) + '"></audio>'
+        + '<audio id="audio-player" controls playsinline preload="metadata" src="' + esc(url) + '"></audio>'
         + '<div class="btn-row">' + downloadBtn + "</div></div></div>";
     } else if(it.kind === "video"){
-      body = '<div class="viewer"><video id="video-player" controls playsinline preload="metadata" src="' + esc(url) + '"></video>'
+      body = '<div class="viewer"><video id="video-player" controls playsinline webkit-playsinline preload="metadata" src="' + esc(url) + '"></video>'
         + '<div class="btn-row">' + downloadBtn + "</div></div>";
     } else {
-      body = '<div class="viewer"><div class="player-card">'
-        + '<div class="big-ic ic-' + k.cls + '">' + ICONS[k.cls].replace('width="22" height="22"', 'width="40" height="40"') + "</div>"
-        + '<p style="color:var(--muted);margin:0">Presentations open in your presentation app.</p>'
-        + '<div class="btn-row"><a class="btn-open" href="' + esc(url) + '" target="_blank" rel="noopener">Open presentation</a>'
-        + downloadBtn + "</div></div></div>";
+      /* Any other file type also opens inside the app viewer. */
+      body = '<div class="viewer"><iframe src="' + esc(url) + '" title="' + esc(it.title) + '"></iframe>'
+        + '<div class="btn-row">' + downloadBtn + "</div></div>";
     }
     $("item-body").innerHTML = head + body;
     var player = $("audio-player") || $("video-player");
